@@ -1,0 +1,18 @@
+# Aanroeper: in ELKE repo als  .github/workflows/bord.yml
+# Vervang PROJECTNUMMER door het nummer uit de bord-URL (github.com/users/flyingwing1994/projects/<nummer>).
+name: Bord
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled]
+  workflow_dispatch: {}   # handmatig = alle open issues op het bord zetten (backfill)
+
+permissions: {}
+
+jobs:
+  bord:
+    uses: flyingwing1994/.github/.github/workflows/bord-sync.yml@main
+    with:
+      project_number: 1
+    secrets:
+      PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
