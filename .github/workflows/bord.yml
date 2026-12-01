@@ -1,18 +1,25 @@
-# Aanroeper: in ELKE repo als  .github/workflows/bord.yml
-# Vervang PROJECTNUMMER door het nummer uit de bord-URL (github.com/users/flyingwing1994/projects/<nummer>).
+# Sjabloon: kopieer naar .github/workflows/bord.yml in een repo. Zie CHECKS.md (Bord).
+# Vereist het secret PROJECT_TOKEN (classic token met alleen `project`-scope).
 name: Bord
 
 on:
   issues:
-    types: [opened, edited, reopened, labeled, unlabeled]
-  workflow_dispatch: {}   # handmatig = alle open issues op het bord zetten (backfill)
+    types: [opened, edited, reopened]
+  pull_request:
+    types: [opened, reopened, edited, ready_for_review, labeled, unlabeled]
+  workflow_dispatch: {}   # handmatig starten = alle open issues op het bord (backfill)
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   bord:
-    uses: flyingwing1994/.github/.github/workflows/bord-sync.yml@main
+    uses: flyingwing1994/.github/.github/workflows/bord.yml@main
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
     with:
-      project_number: 1
+      project: 1   # nummer van het bord
     secrets:
       PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
