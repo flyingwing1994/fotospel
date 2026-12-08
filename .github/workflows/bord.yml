@@ -1,4 +1,5 @@
-# Bord: issues en PR's van deze repo op het centrale bord. Zie flyingwing1994/.github, CHECKS.md (Bord).
+# Sjabloon: kopieer naar .github/workflows/bord.yml in een repo. Zie CHECKS.md (Bord).
+# Vereist het secret PROJECT_TOKEN (classic token met alleen `project`-scope).
 name: Bord
 
 on:
@@ -6,6 +7,7 @@ on:
     types: [opened, edited, reopened]
   pull_request:
     types: [opened, reopened, edited, ready_for_review, labeled, unlabeled]
+  workflow_dispatch: {}   # handmatig starten = alle open issues op het bord (backfill)
 
 permissions:
   contents: read

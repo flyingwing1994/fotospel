@@ -1,4 +1,4 @@
-# PR-checks, Claude-review, auto-merge en bord. Zie flyingwing1994/.github, CHECKS.md.
+# PR-checks, Claude-review (alleen bij `risico`), auto-merge en bord. Zie flyingwing1994/.github, CHECKS.md.
 name: PR
 
 on:
@@ -20,14 +20,10 @@ jobs:
       pull-requests: write
       issues: write
     with:
-      node-version: "22"
-      python-version: ""
-      install: ""
-      lint: ""
-      build: ""
+      node-version: "22"   # gelijk aan de Dockerfile (node:22-alpine)
       test: npm test
       tests-verplicht: true
-      docker-build: true
+      docker-build: true   # draait op de server; build alleen bij Dockerfile/compose/dependencies
 
   review:
     needs: [checks]
